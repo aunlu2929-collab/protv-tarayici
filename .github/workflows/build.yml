@@ -1,0 +1,263 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.5'
+
+      - name: Create Android Project Files
+        run: |
+          mkdir -p app/src/main/java/com/ozel/tarayici app/src/main/res/layout
+
+          cat << 'EOF' > settings.gradle
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = "ProTV-Tarayici"
+          include ':app'
+          EOF
+
+          cat << 'EOF' > build.gradle
+          plugins {
+              id 'com.android.application' version '8.2.2' apply false
+              id 'org.jetbrains.kotlin.android' version '1.9.22' apply false
+          }
+          EOF
+
+          cat << 'EOF' > gradle.properties
+          org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+          android.useAndroidX=true
+          kotlin.code.style=official
+          android.nonTransitiveRClass=true
+          EOF
+
+          cat << 'EOF' > app/build.gradle
+          plugins {
+              id 'com.android.application'
+              id 'org.jetbrains.kotlin.android'
+          }
+          android {
+              namespace 'com.ozel.tarayici'
+              compileSdk 34
+              defaultConfig {
+                  applicationId "com.ozel.tarayici"
+                  minSdk 21
+                  targetSdk 34
+                  versionCode 1
+                  versionName "1.0"
+              }
+              buildTypes {
+                  release { minifyEnabled false }
+              }
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_1_8
+                  targetCompatibility JavaVersion.VERSION_1_8
+              }
+              kotlinOptions { jvmTarget = '1.8' }
+          }
+          dependencies {
+              implementation 'androidx.core:core-ktx:1.12.0'
+              implementation 'androidx.appcompat:appcompat:1.6.1'
+              implementation 'com.google.android.material:material:1.11.0'
+          }
+          EOF
+
+          cat << 'EOF' > app/src/main/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <uses-feature android:name="android.software.leanback" android:required="false" />
+              <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+              <application
+                  android:allowBackup="true"
+                  android:label="ProTV Tarayici"
+                  android:supportsRtl="true"
+                  android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
+                  android:usesCleartextTraffic="true">
+                  <activity
+                      android:name=".MainActivity"
+                      android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+                      android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                          <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/layout/activity_main.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/rootLayout"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:orientation="vertical"
+              android:background="#121212">
+              <LinearLayout
+                  android:id="@+id/topBar"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:orientation="horizontal"
+                  android:padding="6dp"
+                  android:gravity="center_vertical"
+                  android:background="#1E1E1E">
+                  <Button android:id="@+id/btnBack" android:layout_width="44dp" android:layout_height="40dp" android:text="&lt;" android:textColor="#FFFFFF" android:backgroundTint="#333333" android:focusable="true" />
+                  <Button android:id="@+id/btnHome" android:layout_width="44dp" android:layout_height="40dp" android:layout_marginStart="4dp" android:text="H" android:textColor="#FFFFFF" android:backgroundTint="#333333" android:focusable="true" />
+                  <EditText android:id="@+id/urlInput" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:hint="Adres veya arama..." android:textColor="#FFFFFF" android:textColorHint="#AAAAAA" android:background="#2A2A2A" android:paddingStart="10dp" android:paddingEnd="10dp" android:singleLine="true" android:imeOptions="actionGo" android:inputType="textUri" android:focusable="true" />
+                  <Button android:id="@+id/btnGo" android:layout_width="wrap_content" android:layout_height="40dp" android:text="Git" android:textColor="#FFFFFF" android:backgroundTint="#0066CC" android:focusable="true" />
+                  <Button android:id="@+id/btnHistory" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginStart="4dp" android:text="Gecmis" android:textColor="#FFFFFF" android:backgroundTint="#444444" android:focusable="true" />
+                  <Button android:id="@+id/btnTheme" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginStart="4dp" android:text="Tema" android:textColor="#FFFFFF" android:backgroundTint="#444444" android:focusable="true" />
+              </LinearLayout>
+              <WebView android:id="@+id/webView" android:layout_width="match_parent" android:layout_height="match_parent" android:focusable="true" />
+          </LinearLayout>
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/ozel/tarayici/MainActivity.kt
+          package com.ozel.tarayici
+
+          import android.annotation.SuppressLint
+          import android.app.AlertDialog
+          import android.graphics.Color
+          import android.os.Bundle
+          import android.view.KeyEvent
+          import android.view.inputmethod.EditorInfo
+          import android.webkit.*
+          import android.widget.Button
+          import android.widget.EditText
+          import android.widget.LinearLayout
+          import androidx.appcompat.app.AppCompatActivity
+          import java.io.ByteArrayInputStream
+
+          class MainActivity : AppCompatActivity() {
+              private lateinit var webView: WebView
+              private lateinit var urlInput: EditText
+              private lateinit var topBar: LinearLayout
+              private var isDark = true
+              private val historyList = mutableListOf<String>()
+              private val adHosts = listOf("doubleclick.net", "googlesyndication.com", "googleadservices.com", "adservice.google.com", "ads.youtube.com", "popads.net", "popcash.net", "propellerads.com", "taboola.com", "outbrain.com")
+
+              @SuppressLint("SetJavaScriptEnabled")
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  setContentView(R.layout.activity_main)
+                  webView = findViewById(R.id.webView)
+                  urlInput = findViewById(R.id.urlInput)
+                  topBar = findViewById(R.id.topBar)
+                  val btnBack = findViewById<Button>(R.id.btnBack)
+                  val btnHome = findViewById<Button>(R.id.btnHome)
+                  val btnGo = findViewById<Button>(R.id.btnGo)
+                  val btnHistory = findViewById<Button>(R.id.btnHistory)
+                  val btnTheme = findViewById<Button>(R.id.btnTheme)
+                  with(webView.settings) {
+                      javaScriptEnabled = true
+                      domStorageEnabled = true
+                      mediaPlaybackRequiresUserGesture = false
+                      useWideViewPort = true
+                      loadWithOverviewMode = true
+                      builtInZoomControls = true
+                      displayZoomControls = false
+                      mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
+                  }
+                  webView.webChromeClient = WebChromeClient()
+                  webView.webViewClient = object : WebViewClient() {
+                      override fun shouldInterceptRequest(view: WebView?, request: WebResourceRequest?): WebResourceResponse? {
+                          val host = request?.url?.host?.lowercase() ?: ""
+                          if (adHosts.any { host.contains(it) }) {
+                              return WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(ByteArray(0)))
+                          }
+                          return super.shouldInterceptRequest(view, request)
+                      }
+                      override fun onPageFinished(view: WebView?, url: String?) {
+                          super.onPageFinished(view, url)
+                          if (!url.isNullOrBlank()) {
+                              urlInput.setText(url)
+                              if (historyList.isEmpty() || historyList.first() != url) historyList.add(0, url)
+                          }
+                      }
+                  }
+                  btnGo.setOnClickListener { loadUrlFromInput() }
+                  btnHome.setOnClickListener { webView.loadUrl("https://www.google.com") }
+                  btnBack.setOnClickListener { if (webView.canGoBack()) webView.goBack() }
+                  btnHistory.setOnClickListener {
+                      val items = if (historyList.isEmpty()) arrayOf("Gecmis bos") else historyList.toTypedArray()
+                      AlertDialog.Builder(this).setTitle("Gecmis").setItems(items) { _, which ->
+                          if (historyList.isNotEmpty()) webView.loadUrl(historyList[which])
+                      }.setNegativeButton("Kapat", null).show()
+                  }
+                  btnTheme.setOnClickListener {
+                      isDark = !isDark
+                      if (isDark) {
+                          topBar.setBackgroundColor(Color.parseColor("#1E1E1E"))
+                          urlInput.setBackgroundColor(Color.parseColor("#2A2A2A"))
+                          urlInput.setTextColor(Color.WHITE)
+                      } else {
+                          topBar.setBackgroundColor(Color.parseColor("#F0F0F0"))
+                          urlInput.setBackgroundColor(Color.WHITE)
+                          urlInput.setTextColor(Color.BLACK)
+                      }
+                  }
+                  urlInput.setOnEditorActionListener { _, actionId, event ->
+                      if (actionId == EditorInfo.IME_ACTION_GO || (event != null && event.keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_DOWN)) {
+                          loadUrlFromInput(); true
+                      } else false
+                  }
+                  webView.loadUrl("https://www.google.com")
+              }
+
+              private fun loadUrlFromInput() {
+                  var text = urlInput.text.toString().trim()
+                  if (text.isEmpty()) return
+                  if (!text.startsWith("http://") && !text.startsWith("https://")) {
+                      text = if (text.contains(".") && !text.contains(" ")) "https://$text" else "https://www.google.com/search?q=$text"
+                  }
+                  webView.loadUrl(text)
+              }
+
+              @Deprecated("Deprecated in Java")
+              override fun onBackPressed() {
+                  if (webView.canGoBack()) webView.goBack() else super.onBackPressed()
+              }
+          }
+          EOF
+
+      - name: Build Debug APK
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ProTV-Tarayici-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
