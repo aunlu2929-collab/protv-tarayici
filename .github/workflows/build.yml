@@ -74,8 +74,8 @@ jobs:
                   applicationId "com.ozel.tarayici"
                   minSdk 21
                   targetSdk 34
-                  versionCode 2
-                  versionName "2.0"
+                  versionCode 3
+                  versionName "3.0"
               }
               buildTypes {
                   release { minifyEnabled false }
@@ -203,11 +203,16 @@ jobs:
           import android.content.Intent
           import android.content.SharedPreferences
           import android.content.pm.ActivityInfo
+          import android.graphics.Canvas
           import android.graphics.Color
+          import android.graphics.Paint
+          import android.graphics.Path
           import android.net.Uri
           import android.os.Bundle
           import android.os.Environment
+          import android.os.SystemClock
           import android.view.KeyEvent
+          import android.view.MotionEvent
           import android.view.View
           import android.view.WindowManager
           import android.view.inputmethod.EditorInfo
@@ -222,6 +227,7 @@ jobs:
 
           class MainActivity : AppCompatActivity() {
 
+              private lateinit var rootContainer: FrameLayout
               private lateinit var webView: WebView
               private lateinit var urlInput: EditText
               private lateinit var topBar: LinearLayout
@@ -229,12 +235,51 @@ jobs:
               private lateinit var fullscreenContainer: FrameLayout
               private lateinit var mainContent: LinearLayout
               private lateinit var prefs: SharedPreferences
+              private lateinit var cursorView: CursorOverlayView
 
               private var isDark = true
               private var adBlockEnabled = true
+              private var cursorModeEnabled = true
               private var blockedAdsCount = 0
               private var customView: View? = null
               private var customViewCallback: WebChromeClient.CustomViewCallback? = null
+
+              private var cursorX = 400f
+              private var cursorY = 300f
+              private val cursorStep = 36f
+
+              inner class CursorOverlayView(context: Context) : View(context) {
+                  private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                      color = Color.WHITE
+                      style = Paint.Style.FILL
+                  }
+                  private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                      color = Color.BLACK
+                      style = Paint.Style.STROKE
+                      strokeWidth = 3f
+                  }
+                  private val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                      color = Color.RED
+                      style = Paint.Style.FILL
+                  }
+                  private val arrowPath = Path()
+
+                  override fun onDraw(canvas: Canvas) {
+                      super.onDraw(canvas)
+                      if (!cursorModeEnabled || customView != null) return
+                      val x = cursorX
+                      val y = cursorY
+                      arrowPath.reset()
+                      arrowPath.moveTo(x, y)
+                      arrowPath.lineTo(x, y + 34f)
+                      arrowPath.lineTo(x + 9f, y + 26f)
+                      arrowPath.lineTo(x + 22f, y + 26f)
+                      arrowPath.close()
+                      canvas.drawPath(arrowPath, fillPaint)
+                      canvas.drawPath(arrowPath, strokePaint)
+                      canvas.drawCircle(x, y, 3.5f, dotPaint)
+                  }
+              }
 
               private val adHosts = listOf(
                   "doubleclick.net", "googlesyndication.com", "googleadservices.com",
@@ -310,13 +355,32 @@ jobs:
                   prefs = getSharedPreferences("protv_tarayici_prefs", Context.MODE_PRIVATE)
                   isDark = prefs.getBoolean("is_dark", true)
                   adBlockEnabled = prefs.getBoolean("ad_block", true)
+                  cursorModeEnabled = prefs.getBoolean("cursor_mode", true)
 
+                  rootContainer = findViewById(R.id.rootContainer)
                   webView = findViewById(R.id.webView)
                   urlInput = findViewById(R.id.urlInput)
                   topBar = findViewById(R.id.topBar)
                   progressBar = findViewById(R.id.progressBar)
                   fullscreenContainer = findViewById(R.id.fullscreenContainer)
                   mainContent = findViewById(R.id.mainContent)
+
+                  cursorView = CursorOverlayView(this).apply {
+                      isClickable = false
+                      isFocusable = false
+                  }
+                  rootContainer.addView(
+                      cursorView,
+                      FrameLayout.LayoutParams(
+                          FrameLayout.LayoutParams.MATCH_PARENT,
+                          FrameLayout.LayoutParams.MATCH_PARENT
+                      )
+                  )
+                  rootContainer.post {
+                      cursorX = rootContainer.width / 2f
+                      cursorY = rootContainer.height / 2f
+                      cursorView.invalidate()
+                  }
 
                   val btnBack = findViewById<Button>(R.id.btnBack)
                   val btnHome = findViewById<Button>(R.id.btnHome)
@@ -359,6 +423,7 @@ jobs:
                           customView = view
                           customViewCallback = callback
                           mainContent.visibility = View.GONE
+                          cursorView.visibility = View.GONE
                           fullscreenContainer.visibility = View.VISIBLE
                           fullscreenContainer.addView(view)
                           requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
@@ -453,10 +518,61 @@ jobs:
                   webView.loadUrl("https://www.google.com")
               }
 
+              override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+                  if (cursorModeEnabled && customView == null && !urlInput.hasFocus()) {
+                      if (event.action == KeyEvent.ACTION_DOWN) {
+                          val maxW = (rootContainer.width - 24).coerceAtLeast(100).toFloat()
+                          val maxH = (rootContainer.height - 24).coerceAtLeast(100).toFloat()
+                          when (event.keyCode) {
+                              KeyEvent.KEYCODE_DPAD_UP -> {
+                                  cursorY = (cursorY - cursorStep).coerceAtLeast(0f)
+                                  if (cursorY <= 80f) webView.scrollBy(0, -80)
+                                  cursorView.invalidate()
+                                  return true
+                              }
+                              KeyEvent.KEYCODE_DPAD_DOWN -> {
+                                  cursorY = (cursorY + cursorStep).coerceAtMost(maxH)
+                                  if (cursorY >= maxH - 60f) webView.scrollBy(0, 80)
+                                  cursorView.invalidate()
+                                  return true
+                              }
+                              KeyEvent.KEYCODE_DPAD_LEFT -> {
+                                  cursorX = (cursorX - cursorStep).coerceAtLeast(0f)
+                                  cursorView.invalidate()
+                                  return true
+                              }
+                              KeyEvent.KEYCODE_DPAD_RIGHT -> {
+                                  cursorX = (cursorX + cursorStep).coerceAtMost(maxW)
+                                  cursorView.invalidate()
+                                  return true
+                              }
+                              KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> {
+                                  performCursorClick(cursorX, cursorY)
+                                  return true
+                              }
+                          }
+                      }
+                  }
+                  return super.dispatchKeyEvent(event)
+              }
+
+              private fun performCursorClick(x: Float, y: Float) {
+                  val downTime = SystemClock.uptimeMillis()
+                  val eventTime = downTime + 40
+                  val downEvent = MotionEvent.obtain(downTime, downTime, MotionEvent.ACTION_DOWN, x, y, 0)
+                  val upEvent = MotionEvent.obtain(downTime, eventTime, MotionEvent.ACTION_UP, x, y, 0)
+                  mainContent.dispatchTouchEvent(downEvent)
+                  mainContent.dispatchTouchEvent(upEvent)
+                  downEvent.recycle()
+                  upEvent.recycle()
+              }
+
               private fun showMainMenu() {
                   val adStatus = if (adBlockEnabled) "AÇIK ($blockedAdsCount engellendi)" else "KAPALI"
+                  val cursorStatus = if (cursorModeEnabled) "AÇIK" else "KAPALI"
                   val themeStatus = if (isDark) "Karanlık Tema" else "Aydınlık Tema"
                   val items = arrayOf(
+                      "🖱️ TV Fare İmleci: $cursorStatus",
                       "⭐ Bu Sayfayı Yer İmlerine Ekle",
                       "🔖 Yer İmleri",
                       "🕒 Geçmiş",
@@ -469,17 +585,28 @@ jobs:
                       .setTitle("ProTV Tarayıcı Menü")
                       .setItems(items) { _, which ->
                           when (which) {
-                              0 -> addCurrentToBookmarks()
-                              1 -> showBookmarksDialog()
-                              2 -> showHistoryDialog()
-                              3 -> showDownloadsDialog()
-                              4 -> toggleAdBlock()
-                              5 -> {
+                              0 -> {
+                                  cursorModeEnabled = !cursorModeEnabled
+                                  prefs.edit().putBoolean("cursor_mode", cursorModeEnabled).apply()
+                                  cursorView.visibility = if (cursorModeEnabled) View.VISIBLE else View.GONE
+                                  cursorView.invalidate()
+                                  Toast.makeText(
+                                      this,
+                                      if (cursorModeEnabled) "Fare imleci AÇILDI" else "Fare imleci KAPATILDI",
+                                      Toast.LENGTH_SHORT
+                                  ).show()
+                              }
+                              1 -> addCurrentToBookmarks()
+                              2 -> showBookmarksDialog()
+                              3 -> showHistoryDialog()
+                              4 -> showDownloadsDialog()
+                              5 -> toggleAdBlock()
+                              6 -> {
                                   isDark = !isDark
                                   prefs.edit().putBoolean("is_dark", isDark).apply()
                                   applyTheme()
                               }
-                              6 -> webView.reload()
+                              7 -> webView.reload()
                           }
                       }
                       .setNegativeButton("Kapat", null)
@@ -508,7 +635,6 @@ jobs:
                   }
               }
 
-              // --- GEÇMİŞ (Kalıcı, Başlıklı, Tarihli, Silinebilir) ---
               private fun getJsonArray(key: String): JSONArray {
                   val raw = prefs.getString(key, "[]") ?: "[]"
                   return try { JSONArray(raw) } catch (e: Exception) { JSONArray() }
@@ -548,9 +674,8 @@ jobs:
                           AlertDialog.Builder(this)
                               .setTitle(o.optString("title"))
                               .setItems(arrayOf("Sayfayı Aç", "Geçmişten Sil")) { _, act ->
-                                  if (act == 0) {
-                                      webView.loadUrl(url)
-                                  } else {
+                                  if (act == 0) webView.loadUrl(url)
+                                  else {
                                       removeJsonItem("history", which)
                                       showHistoryDialog()
                                   }
@@ -566,7 +691,6 @@ jobs:
                       .show()
               }
 
-              // --- YER İMLERİ ---
               private fun addCurrentToBookmarks() {
                   val url = webView.url ?: return
                   val title = webView.title?.takeIf { it.isNotBlank() } ?: url
@@ -604,9 +728,8 @@ jobs:
                           AlertDialog.Builder(this)
                               .setTitle(o.optString("title"))
                               .setItems(arrayOf("Aç", "Yer İminden Sil")) { _, act ->
-                                  if (act == 0) {
-                                      webView.loadUrl(url)
-                                  } else {
+                                  if (act == 0) webView.loadUrl(url)
+                                  else {
                                       removeJsonItem("bookmarks", which)
                                       showBookmarksDialog()
                                   }
@@ -618,7 +741,6 @@ jobs:
                       .show()
               }
 
-              // --- İNDİRİLENLER ---
               private fun saveDownloadItem(name: String, url: String) {
                   val arr = getJsonArray("downloads")
                   val time = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault()).format(Date())
@@ -651,9 +773,8 @@ jobs:
                               AlertDialog.Builder(this)
                                   .setTitle(o.optString("name"))
                                   .setItems(arrayOf("Cihaz İndirilenler Klasörünü Aç", "Listeden Sil")) { _, act ->
-                                      if (act == 0) {
-                                          startActivity(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS))
-                                      } else {
+                                      if (act == 0) startActivity(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS))
+                                      else {
                                           removeJsonItem("downloads", which)
                                           showDownloadsDialog()
                                       }
@@ -702,6 +823,7 @@ jobs:
                   fullscreenContainer.removeView(customView)
                   fullscreenContainer.visibility = View.GONE
                   mainContent.visibility = View.VISIBLE
+                  if (cursorModeEnabled) cursorView.visibility = View.VISIBLE
                   customView = null
                   customViewCallback?.onCustomViewHidden()
                   customViewCallback = null
