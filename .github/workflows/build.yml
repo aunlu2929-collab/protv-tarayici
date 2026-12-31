@@ -425,7 +425,7 @@ jobs:
 
                   val js = """
                       (function() {
-                          var el = document.elementFromPoint($cssX,$cssY);
+                          var el = document.elementFromPoint($cssX, $cssY);
                           var v = null;
                           if (el) {
                               if (el.tagName === 'VIDEO') v = el;
@@ -802,4 +802,255 @@ jobs:
                               7 -> webView.reload()
                           }
                       }
-                      .
+                      .setNegativeButton("Kapat", null)
+                      .show()
+              }
+
+              private fun toggleAdBlock() {
+                  adBlockEnabled = !adBlockEnabled
+                  prefs.edit().putBoolean("ad_block", adBlockEnabled).apply()
+                  val msg = if (adBlockEnabled) "Gelişmiş reklam engelleyici AÇILDI" else "Reklam engelleyici KAPATILDI"
+                  Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+                  webView.reload()
+              }
+
+              private fun applyTheme() {
+                  if (isDark) {
+                      topBar.setBackgroundColor(Color.parseColor("#1C2541"))
+                      urlInput.setBackgroundColor(Color.parseColor("#0B132B"))
+                      urlInput.setTextColor(Color.WHITE)
+                      urlInput.setHintTextColor(Color.parseColor("#9EB3C2"))
+                  } else {
+                      topBar.setBackgroundColor(Color.parseColor("#F0F0F0"))
+                      urlInput.setBackgroundColor(Color.WHITE)
+                      urlInput.setTextColor(Color.BLACK)
+                      urlInput.setHintTextColor(Color.parseColor("#666666"))
+                  }
+              }
+
+              private fun getJsonArray(key: String): JSONArray {
+                  val raw = prefs.getString(key, "[]") ?: "[]"
+                  return try { JSONArray(raw) } catch (e: Exception) { JSONArray() }
+              }
+
+              private fun saveHistoryItem(title: String, url: String) {
+                  val arr = getJsonArray("history")
+                  if (arr.length() > 0 && arr.getJSONObject(0).optString("url") == url) return
+                  val time = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault()).format(Date())
+                  val obj = JSONObject().apply {
+                      put("title", title)
+                      put("url", url)
+                      put("time", time)
+                  }
+                  val newArr = JSONArray()
+                  newArr.put(obj)
+                  val limit = minOf(arr.length(), 99)
+                  for (i in 0 until limit) newArr.put(arr.getJSONObject(i))
+                  prefs.edit().putString("history", newArr.toString()).apply()
+              }
+
+              private fun showHistoryDialog() {
+                  val arr = getJsonArray("history")
+                  if (arr.length() == 0) {
+                      Toast.makeText(this, "Geçmiş boş.", Toast.LENGTH_SHORT).show()
+                      return
+                  }
+                  val labels = Array(arr.length()) { i ->
+                      val o = arr.getJSONObject(i)
+                      "${o.optString("title")}\n${o.optString("time")} • ${o.optString("url")}"
+                  }
+                  AlertDialog.Builder(this)
+                      .setTitle("Geçmiş (${arr.length()})")
+                      .setItems(labels) { _, which ->
+                          val o = arr.getJSONObject(which)
+                          val url = o.optString("url")
+                          AlertDialog.Builder(this)
+                              .setTitle(o.optString("title"))
+                              .setItems(arrayOf("Sayfayı Aç", "Geçmişten Sil")) { _, act ->
+                                  if (act == 0) webView.loadUrl(url)
+                                  else {
+                                      removeJsonItem("history", which)
+                                      showHistoryDialog()
+                                  }
+                              }
+                              .setNegativeButton("İptal", null)
+                              .show()
+                      }
+                      .setNeutralButton("Tümünü Temizle") { _, _ ->
+                          prefs.edit().putString("history", "[]").apply()
+                          Toast.makeText(this, "Geçmiş temizlendi.", Toast.LENGTH_SHORT).show()
+                      }
+                      .setNegativeButton("Kapat", null)
+                      .show()
+              }
+
+              private fun addCurrentToBookmarks() {
+                  val url = webView.url ?: return
+                  val title = webView.title?.takeIf { it.isNotBlank() } ?: url
+                  val arr = getJsonArray("bookmarks")
+                  for (i in 0 until arr.length()) {
+                      if (arr.getJSONObject(i).optString("url") == url) {
+                          Toast.makeText(this, "Bu sayfa zaten yer imlerinde.", Toast.LENGTH_SHORT).show()
+                          return
+                      }
+                  }
+                  val obj = JSONObject().apply {
+                      put("title", title)
+                      put("url", url)
+                  }
+                  arr.put(obj)
+                  prefs.edit().putString("bookmarks", arr.toString()).apply()
+                  Toast.makeText(this, "Yer imlerine eklendi.", Toast.LENGTH_SHORT).show()
+              }
+
+              private fun showBookmarksDialog() {
+                  val arr = getJsonArray("bookmarks")
+                  if (arr.length() == 0) {
+                      Toast.makeText(this, "Henüz yer imi eklenmemiş.", Toast.LENGTH_SHORT).show()
+                      return
+                  }
+                  val labels = Array(arr.length()) { i ->
+                      val o = arr.getJSONObject(i)
+                      "⭐ ${o.optString("title")}\n${o.optString("url")}"
+                  }
+                  AlertDialog.Builder(this)
+                      .setTitle("Yer İmleri (${arr.length()})")
+                      .setItems(labels) { _, which ->
+                          val o = arr.getJSONObject(which)
+                          val url = o.optString("url")
+                          AlertDialog.Builder(this)
+                              .setTitle(o.optString("title"))
+                              .setItems(arrayOf("Aç", "Yer İminden Sil")) { _, act ->
+                                  if (act == 0) webView.loadUrl(url)
+                                  else {
+                                      removeJsonItem("bookmarks", which)
+                                      showBookmarksDialog()
+                                  }
+                              }
+                              .setNegativeButton("İptal", null)
+                              .show()
+                      }
+                      .setNegativeButton("Kapat", null)
+                      .show()
+              }
+
+              private fun saveDownloadItem(name: String, url: String) {
+                  val arr = getJsonArray("downloads")
+                  val time = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault()).format(Date())
+                  val obj = JSONObject().apply {
+                      put("name", name)
+                      put("url", url)
+                      put("time", time)
+                  }
+                  val newArr = JSONArray()
+                  newArr.put(obj)
+                  for (i in 0 until minOf(arr.length(), 49)) newArr.put(arr.getJSONObject(i))
+                  prefs.edit().putString("downloads", newArr.toString()).apply()
+              }
+
+              private fun showDownloadsDialog() {
+                  val arr = getJsonArray("downloads")
+                  val labels = if (arr.length() == 0) {
+                      arrayOf("Henüz indirilen dosya yok.")
+                  } else {
+                      Array(arr.length()) { i ->
+                          val o = arr.getJSONObject(i)
+                          "⬇️ ${o.optString("name")}\n${o.optString("time")}"
+                      }
+                  }
+                  AlertDialog.Builder(this)
+                      .setTitle("İndirilenler (${arr.length()})")
+                      .setItems(labels) { _, which ->
+                          if (arr.length() > 0) {
+                              val o = arr.getJSONObject(which)
+                              AlertDialog.Builder(this)
+                                  .setTitle(o.optString("name"))
+                                  .setItems(arrayOf("Cihaz İndirilenler Klasörünü Aç", "Listeden Sil")) { _, act ->
+                                      if (act == 0) startActivity(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS))
+                                      else {
+                                          removeJsonItem("downloads", which)
+                                          showDownloadsDialog()
+                                      }
+                                  }
+                                  .setNegativeButton("İptal", null)
+                                  .show()
+                          }
+                      }
+                      .setNeutralButton("Klasörü Aç") { _, _ ->
+                          startActivity(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS))
+                      }
+                      .setNegativeButton("Kapat", null)
+                      .show()
+              }
+
+              private fun removeJsonItem(key: String, index: Int) {
+                  val arr = getJsonArray(key)
+                  val newArr = JSONArray()
+                  for (i in 0 until arr.length()) {
+                      if (i != index) newArr.put(arr.getJSONObject(i))
+                  }
+                  prefs.edit().putString(key, newArr.toString()).apply()
+              }
+
+              private fun hideSystemUI() {
+                  window.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
+                  @Suppress("DEPRECATION")
+                  window.decorView.systemUiVisibility = (
+                      View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                          or View.SYSTEM_UI_FLAG_FULLSCREEN
+                          or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                          or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                          or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                          or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                  )
+              }
+
+              private fun showSystemUI() {
+                  window.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
+                  @Suppress("DEPRECATION")
+                  window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_VISIBLE
+              }
+
+              private fun exitFullscreen() {
+                  if (customView == null) return
+                  fullscreenContainer.removeView(customView)
+                  fullscreenContainer.visibility = View.GONE
+                  mainContent.visibility = View.VISIBLE
+                  if (cursorModeEnabled) cursorView.visibility = View.VISIBLE
+                  customView = null
+                  customViewCallback?.onCustomViewHidden()
+                  customViewCallback = null
+                  requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+                  showSystemUI()
+              }
+
+              private fun loadUrlFromInput() {
+                  var text = urlInput.text.toString().trim()
+                  if (text.isEmpty()) return
+                  if (!text.startsWith("http://") && !text.startsWith("https://")) {
+                      text = if (text.contains(".") && !text.contains(" ")) "https://$text"
+                      else "https://www.google.com/search?q=$text"
+                  }
+                  webView.loadUrl(text)
+              }
+
+              @Deprecated("Deprecated in Java")
+              override fun onBackPressed() {
+                  when {
+                      customView != null -> exitFullscreen()
+                      urlInput.hasFocus() -> hideKeyboard()
+                      webView.canGoBack() -> webView.goBack()
+                      else -> super.onBackPressed()
+                  }
+              }
+          }
+          EOF
+
+      - name: Build Debug APK
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ProTV-Tarayici-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
