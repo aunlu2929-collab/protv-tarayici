@@ -74,8 +74,8 @@ jobs:
                   applicationId "com.ozel.tarayici"
                   minSdk 21
                   targetSdk 34
-                  versionCode 5
-                  versionName "4.1"
+                  versionCode 6
+                  versionName "5.0"
               }
               buildTypes {
                   release { minifyEnabled false }
@@ -101,10 +101,10 @@ jobs:
               android:viewportWidth="108"
               android:viewportHeight="108">
               <path
-                  android:fillColor="#0B132B"
+                  android:fillColor="#070B14"
                   android:pathData="M0,0h108v108h-108z" />
               <path
-                  android:fillColor="#1C2541"
+                  android:fillColor="#111C33"
                   android:pathData="M54,10 A44,44 0 1,1 53.99,10 Z" />
               <path
                   android:fillColor="#00000000"
@@ -112,13 +112,8 @@ jobs:
                   android:strokeWidth="4.5"
                   android:pathData="M54,22 A32,32 0 1,1 53.99,22 Z" />
               <path
-                  android:fillColor="#00000000"
-                  android:strokeColor="#3A86FF"
-                  android:strokeWidth="3.5"
-                  android:pathData="M24,54 L84,54 M54,22 C40,36 40,72 54,86 M54,22 C68,36 68,72 54,86" />
-              <path
                   android:fillColor="#FF2E63"
-                  android:pathData="M48,42 L70,54 L48,66 Z" />
+                  android:pathData="M46,38 L72,54 L46,70 Z" />
           </vector>
           EOF
 
@@ -130,27 +125,22 @@ jobs:
               android:viewportWidth="320"
               android:viewportHeight="180">
               <path
-                  android:fillColor="#0B132B"
+                  android:fillColor="#070B14"
                   android:pathData="M0,0h320v180h-320z" />
               <path
-                  android:fillColor="#1C2541"
-                  android:pathData="M0,120 L320,60 L320,180 L0,180 Z" />
+                  android:fillColor="#111C33"
+                  android:pathData="M0,120 L320,55 L320,180 L0,180 Z" />
               <path
                   android:fillColor="#00000000"
                   android:strokeColor="#00D4FF"
                   android:strokeWidth="6"
-                  android:pathData="M160,36 A42,42 0 1,1 159.99,36 Z" />
-              <path
-                  android:fillColor="#00000000"
-                  android:strokeColor="#3A86FF"
-                  android:strokeWidth="4"
-                  android:pathData="M120,78 L200,78 M160,36 C142,54 142,102 160,120 M160,36 C178,54 178,102 160,120" />
+                  android:pathData="M160,34 A42,42 0 1,1 159.99,34 Z" />
               <path
                   android:fillColor="#FF2E63"
-                  android:pathData="M150,62 L180,78 L150,94 Z" />
+                  android:pathData="M148,58 L182,76 L148,94 Z" />
               <path
                   android:fillColor="#00D4FF"
-                  android:pathData="M90,148 h140 v6 h-140 z" />
+                  android:pathData="M85,146 h150 v6 h-150 z" />
           </vector>
           EOF
 
@@ -167,12 +157,13 @@ jobs:
                   android:icon="@drawable/ic_launcher"
                   android:roundIcon="@drawable/ic_launcher"
                   android:banner="@drawable/tv_banner"
-                  android:label="ProTV Tarayıcı"
+                  android:label="ProTV Mi Stick"
                   android:supportsRtl="true"
                   android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
                   android:usesCleartextTraffic="true">
                   <activity
                       android:name=".MainActivity"
+                      android:screenOrientation="sensorLandscape"
                       android:configChanges="orientation|screenSize|keyboardHidden|uiMode|screenLayout|smallestScreenSize"
                       android:windowSoftInputMode="adjustResize|stateHidden"
                       android:exported="true">
@@ -192,7 +183,7 @@ jobs:
               android:id="@+id/rootContainer"
               android:layout_width="match_parent"
               android:layout_height="match_parent"
-              android:background="#0B132B">
+              android:background="#070B14">
 
               <LinearLayout
                   android:id="@+id/mainContent"
@@ -205,35 +196,35 @@ jobs:
                       android:layout_width="match_parent"
                       android:layout_height="wrap_content"
                       android:orientation="horizontal"
-                      android:padding="4dp"
+                      android:padding="6dp"
                       android:gravity="center_vertical"
-                      android:background="#1C2541">
+                      android:background="#111C33">
 
-                      <Button android:id="@+id/btnBack" android:layout_width="40dp" android:layout_height="38dp" android:text="&lt;" android:textColor="#FFFFFF" android:backgroundTint="#2B3A67" android:focusable="true" android:padding="0dp" />
-                      <Button android:id="@+id/btnHome" android:layout_width="40dp" android:layout_height="38dp" android:layout_marginStart="3dp" android:text="H" android:textColor="#FFFFFF" android:backgroundTint="#2B3A67" android:focusable="true" android:padding="0dp" />
+                      <Button android:id="@+id/btnBack" android:layout_width="44dp" android:layout_height="40dp" android:text="&lt;" android:textColor="#FFFFFF" android:backgroundTint="#1E2F52" android:focusable="true" android:padding="0dp" />
+                      <Button android:id="@+id/btnHome" android:layout_width="44dp" android:layout_height="40dp" android:layout_marginStart="4dp" android:text="H" android:textColor="#FFFFFF" android:backgroundTint="#1E2F52" android:focusable="true" android:padding="0dp" />
 
                       <EditText
                           android:id="@+id/urlInput"
                           android:layout_width="0dp"
-                          android:layout_height="38dp"
+                          android:layout_height="40dp"
                           android:layout_weight="1"
-                          android:layout_marginStart="5dp"
-                          android:layout_marginEnd="5dp"
-                          android:hint="Adres veya arama..."
+                          android:layout_marginStart="6dp"
+                          android:layout_marginEnd="6dp"
+                          android:hint="Film, dizi veya site adresi yaz..."
                           android:textColor="#FFFFFF"
-                          android:textColorHint="#9EB3C2"
-                          android:background="#0B132B"
-                          android:paddingStart="10dp"
-                          android:paddingEnd="10dp"
+                          android:textColorHint="#8FA3BF"
+                          android:background="#070B14"
+                          android:paddingStart="12dp"
+                          android:paddingEnd="12dp"
                           android:singleLine="true"
-                          android:textSize="13sp"
+                          android:textSize="14sp"
                           android:imeOptions="actionGo"
                           android:inputType="textUri|textNoSuggestions"
                           android:focusable="true"
                           android:focusableInTouchMode="true" />
 
-                      <Button android:id="@+id/btnGo" android:layout_width="wrap_content" android:layout_height="38dp" android:minWidth="46dp" android:text="Git" android:textSize="12sp" android:textColor="#FFFFFF" android:backgroundTint="#0077B6" android:focusable="true" />
-                      <Button android:id="@+id/btnMenu" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginStart="3dp" android:minWidth="56dp" android:text="Menü" android:textSize="12sp" android:textColor="#FFFFFF" android:backgroundTint="#3A506B" android:focusable="true" />
+                      <Button android:id="@+id/btnGo" android:layout_width="wrap_content" android:layout_height="40dp" android:minWidth="52dp" android:text="Git" android:textSize="13sp" android:textColor="#FFFFFF" android:backgroundTint="#0077B6" android:focusable="true" />
+                      <Button android:id="@+id/btnMenu" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginStart="4dp" android:minWidth="62dp" android:text="Menü" android:textSize="13sp" android:textColor="#FFFFFF" android:backgroundTint="#2B416E" android:focusable="true" />
                   </LinearLayout>
 
                   <ProgressBar
@@ -278,6 +269,8 @@ jobs:
           import android.net.Uri
           import android.os.Bundle
           import android.os.Environment
+          import android.os.Handler
+          import android.os.Looper
           import android.os.SystemClock
           import android.view.KeyEvent
           import android.view.MotionEvent
@@ -306,20 +299,41 @@ jobs:
               private lateinit var prefs: SharedPreferences
               private lateinit var cursorView: CursorOverlayView
 
-              private var isDark = true
               private var adBlockEnabled = true
               private var cursorModeEnabled = true
+              private var cursorVisible = true
+              private var isCssFullscreen = false
               private var blockedAdsCount = 0
               private var customView: View? = null
               private var customViewCallback: WebChromeClient.CustomViewCallback? = null
 
-              private var cursorX = 400f
-              private var cursorY = 300f
-              private val cursorStep = 34f
+              private var cursorX = 640f
+              private var cursorY = 360f
+              private val cursorStep = 36f
+
+              private val hideCursorHandler = Handler(Looper.getMainLooper())
+              private val hideCursorRunnable = Runnable {
+                  cursorVisible = false
+                  cursorView.invalidate()
+              }
+
+              private val clickHandler = Handler(Looper.getMainLooper())
+              private var pendingSingleClickRunnable: Runnable? = null
               private var lastCenterClickTime = 0L
-              private val doubleClickTimeoutMs = 450L
+              private val doubleClickWindowMs = 380L
 
               private val emptyResponse = WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(ByteArray(0)))
+
+              private fun isInFullscreen(): Boolean = customView != null || isCssFullscreen
+
+              private fun showCursorTemporarily() {
+                  if (!cursorModeEnabled) return
+                  cursorVisible = true
+                  cursorView.visibility = View.VISIBLE
+                  cursorView.invalidate()
+                  hideCursorHandler.removeCallbacks(hideCursorRunnable)
+                  hideCursorHandler.postDelayed(hideCursorRunnable, 5000L)
+              }
 
               inner class CursorOverlayView(context: Context) : View(context) {
                   private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -339,18 +353,18 @@ jobs:
 
                   override fun onDraw(canvas: Canvas) {
                       super.onDraw(canvas)
-                      if (!cursorModeEnabled || customView != null) return
+                      if (!cursorModeEnabled || !cursorVisible) return
                       val x = cursorX
                       val y = cursorY
                       arrowPath.reset()
                       arrowPath.moveTo(x, y)
-                      arrowPath.lineTo(x, y + 32f)
-                      arrowPath.lineTo(x + 8f, y + 24f)
-                      arrowPath.lineTo(x + 20f, y + 24f)
+                      arrowPath.lineTo(x, y + 34f)
+                      arrowPath.lineTo(x + 9f, y + 26f)
+                      arrowPath.lineTo(x + 22f, y + 26f)
                       arrowPath.close()
                       canvas.drawPath(arrowPath, fillPaint)
                       canvas.drawPath(arrowPath, strokePaint)
-                      canvas.drawCircle(x, y, 3.5f, dotPaint)
+                      canvas.drawCircle(x, y, 4f, dotPaint)
                   }
               }
 
@@ -396,32 +410,18 @@ jobs:
                       if (!style) {
                           style = document.createElement('style');
                           style.id = '__protv_ad_style';
-                          style.innerHTML = 'ins.adsbygoogle, [id*="google_ads"], [class*="adsbygoogle"], [class*="ad-banner"], [id*="ad-banner"], [class*="ad-container"], [id*="ad-container"], [class*="popup-ad"], [class*="sticky-ad"], [class*="floating-ad"], [class*="reklam"], [id*="reklam"], .taboola, .outbrain, .mgid, .yandex_rtb, iframe[src*="doubleclick"], iframe[src*="googlesyndication"], iframe[src*="popads"], iframe[src*="adsterra"], iframe[src*="exoclick"], div[style*="z-index: 2147483647"], div[style*="z-index:999999"] { display: none !important; visibility: hidden !important; height: 0 !important; width: 0 !important; pointer-events: none !important; }';
+                          style.innerHTML = 'ins.adsbygoogle, [id*="google_ads"], [class*="adsbygoogle"], [class*="ad-banner"], [id*="ad-banner"], [class*="ad-container"], [id*="ad-container"], [class*="popup-ad"], [class*="sticky-ad"], [class*="floating-ad"], [class*="reklam"], [id*="reklam"], .taboola, .outbrain, .mgid, .yandex_rtb, iframe[src*="doubleclick"], iframe[src*="googlesyndication"], iframe[src*="popads"], iframe[src*="adsterra"], iframe[src*="exoclick"], div[style*="z-index: 2147483647"], div[style*="z-index:999999"] { display: none !important; visibility: hidden !important; height: 0 !important; width: 0 !important; pointer-events: none !important; } .__protv_fs_video { position: fixed !important; top: 0 !important; left: 0 !important; width: 100vw !important; height: 100vh !important; z-index: 2147483646 !important; background: #000 !important; object-fit: contain !important; }';
                           if (document.head) document.head.appendChild(style);
                       }
                   })();
               """.trimIndent()
 
-              private val videoClickHookJs = """
-                  (function() {
-                      if (window.__proTvVideoHooked) return;
-                      window.__proTvVideoHooked = true;
-                      document.addEventListener('click', function(e) {
-                          var target = e.target;
-                          if (target && (target.tagName === 'VIDEO' || (target.closest && target.closest('video')))) {
-                              var v = target.tagName === 'VIDEO' ? target : target.closest('video');
-                              if (v) window.__lastClickedVideo = v;
-                          }
-                      }, true);
-                  })();
-              """.trimIndent()
-
-              private fun requestVideoFullscreenAt(screenX: Float, screenY: Float) {
+              private fun enterSmartFullscreen() {
                   val loc = IntArray(2)
                   webView.getLocationOnScreen(loc)
                   val density = resources.displayMetrics.density
-                  val cssX = ((screenX - loc[0]) / density).toInt()
-                  val cssY = ((screenY - loc[1]) / density).toInt()
+                  val cssX = ((cursorX - loc[0]) / density).toInt()
+                  val cssY = ((cursorY - loc[1]) / density).toInt()
 
                   val js = """
                       (function() {
@@ -432,17 +432,101 @@ jobs:
                               else if (el.closest) v = el.closest('video');
                               if (!v && el.querySelector) v = el.querySelector('video');
                           }
-                          if (!v) v = window.__lastClickedVideo || document.querySelector('video');
+                          if (!v) {
+                              var vids = Array.from(document.querySelectorAll('video'));
+                              v = vids.find(x => !x.paused && x.readyState > 1) || vids[0];
+                          }
                           if (v) {
-                              if (v.requestFullscreen) v.requestFullscreen();
-                              else if (v.webkitRequestFullscreen) v.webkitRequestFullscreen();
-                              else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+                              window.__proTvActiveVideo = v;
+                              if (v.requestFullscreen) {
+                                  v.requestFullscreen().catch(function(){ v.classList.add('__protv_fs_video'); });
+                                  return 'native';
+                              } else if (v.webkitRequestFullscreen) {
+                                  v.webkitRequestFullscreen();
+                                  return 'native';
+                              } else {
+                                  v.classList.add('__protv_fs_video');
+                                  return 'css';
+                              }
+                          }
+                          return 'none';
+                      })();
+                  """.trimIndent()
+
+                  webView.evaluateJavascript(js) { res ->
+                      if (res != null && res.contains("css")) {
+                          isCssFullscreen = true
+                          topBar.visibility = View.GONE
+                          hideSystemUI()
+                      } else if (res != null && res.contains("none")) {
+                          // Fallback: iframe veya genel sayfa tam ekranı
+                          isCssFullscreen = true
+                          topBar.visibility = View.GONE
+                          hideSystemUI()
+                      }
+                  }
+              }
+
+              private fun exitSmartFullscreen() {
+                  if (customView != null) {
+                      exitCustomViewFullscreen()
+                  }
+                  if (isCssFullscreen) {
+                      isCssFullscreen = false
+                      topBar.visibility = View.VISIBLE
+                      showSystemUI()
+                      webView.evaluateJavascript(
+                          """
+                          (function() {
+                              document.querySelectorAll('.__protv_fs_video').forEach(function(v){ v.classList.remove('__protv_fs_video'); });
+                              if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+                          })();
+                          """.trimIndent(), null
+                      )
+                  }
+              }
+
+              private fun toggleVideoPlayPause() {
+                  val js = """
+                      (function() {
+                          var v = window.__proTvActiveVideo;
+                          if (!v) {
+                              var vids = Array.from(document.querySelectorAll('video'));
+                              v = vids.find(x => !x.paused && x.readyState > 0) || vids[0];
+                          }
+                          if (v) {
+                              window.__proTvActiveVideo = v;
+                              if (v.paused) { v.play(); return 'playing'; }
+                              else { v.pause(); return 'paused'; }
+                          }
+                          return 'none';
+                      })();
+                  """.trimIndent()
+                  webView.evaluateJavascript(js) { res ->
+                      when {
+                          res?.contains("playing") == true -> Toast.makeText(this, "▶ Devam Ediyor", Toast.LENGTH_SHORT).show()
+                          res?.contains("paused") == true -> Toast.makeText(this, "⏸ Duraklatıldı", Toast.LENGTH_SHORT).show()
+                      }
+                  }
+              }
+
+              private fun seekVideo(seconds: Int) {
+                  val js = """
+                      (function() {
+                          var v = window.__proTvActiveVideo || document.querySelector('video');
+                          if (v && !isNaN(v.currentTime)) {
+                              v.currentTime = Math.max(0, v.currentTime + ($seconds));
                               return true;
                           }
                           return false;
                       })();
                   """.trimIndent()
-                  webView.evaluateJavascript(js, null)
+                  webView.evaluateJavascript(js) { res ->
+                      if (res?.contains("true") == true) {
+                          val msg = if (seconds > 0) "⏩ +${seconds} sn" else "⏪ ${seconds} sn"
+                          Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+                      }
+                  }
               }
 
               private fun isAdUrl(url: String?, host: String?): Boolean {
@@ -467,10 +551,11 @@ jobs:
               @SuppressLint("SetJavaScriptEnabled")
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
+                  window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                  requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
                   setContentView(R.layout.activity_main)
 
                   prefs = getSharedPreferences("protv_tarayici_prefs", Context.MODE_PRIVATE)
-                  isDark = prefs.getBoolean("is_dark", true)
                   adBlockEnabled = prefs.getBoolean("ad_block", true)
                   cursorModeEnabled = prefs.getBoolean("cursor_mode", true)
 
@@ -498,15 +583,13 @@ jobs:
                   rootContainer.post {
                       cursorX = rootContainer.width / 2f
                       cursorY = rootContainer.height / 2f
-                      cursorView.invalidate()
+                      showCursorTemporarily()
                   }
 
                   val btnBack = findViewById<Button>(R.id.btnBack)
                   val btnHome = findViewById<Button>(R.id.btnHome)
                   val btnGo = findViewById<Button>(R.id.btnGo)
                   val btnMenu = findViewById<Button>(R.id.btnMenu)
-
-                  applyTheme()
 
                   with(webView.settings) {
                       javaScriptEnabled = true
@@ -540,9 +623,7 @@ jobs:
                           isDialog: Boolean,
                           isUserGesture: Boolean,
                           resultMsg: android.os.Message?
-                      ): Boolean {
-                          return false
-                      }
+                      ): Boolean = false
 
                       override fun onShowCustomView(view: View?, callback: CustomViewCallback?) {
                           if (customView != null) {
@@ -552,15 +633,15 @@ jobs:
                           customView = view
                           customViewCallback = callback
                           mainContent.visibility = View.GONE
-                          cursorView.visibility = View.GONE
                           fullscreenContainer.visibility = View.VISIBLE
                           fullscreenContainer.addView(view)
-                          requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
                           hideSystemUI()
+                          cursorVisible = false
+                          cursorView.invalidate()
                       }
 
                       override fun onHideCustomView() {
-                          exitFullscreen()
+                          exitCustomViewFullscreen()
                       }
                   }
 
@@ -579,9 +660,7 @@ jobs:
                       override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                           val uri = request?.url ?: return false
                           val scheme = uri.scheme?.lowercase() ?: ""
-                          if (scheme != "http" && scheme != "https") {
-                              return true
-                          }
+                          if (scheme != "http" && scheme != "https") return true
                           if (adBlockEnabled && isAdUrl(uri.toString(), uri.host)) {
                               blockedAdsCount++
                               return true
@@ -598,7 +677,6 @@ jobs:
                               if (adBlockEnabled) {
                                   view?.evaluateJavascript(adBlockCssAndPopupJs, null)
                               }
-                              view?.evaluateJavascript(videoClickHookJs, null)
                           }
                       }
                   }
@@ -624,27 +702,16 @@ jobs:
                   }
 
                   urlInput.setOnClickListener { showKeyboardFor(urlInput) }
-                  urlInput.setOnFocusChangeListener { v, hasFocus ->
-                      if (hasFocus) showKeyboardFor(v)
-                  }
+                  urlInput.setOnFocusChangeListener { v, hasFocus -> if (hasFocus) showKeyboardFor(v) }
 
-                  btnGo.setOnClickListener {
-                      hideKeyboard()
-                      loadUrlFromInput()
-                  }
-                  btnHome.setOnClickListener {
-                      hideKeyboard()
-                      webView.loadUrl("https://www.google.com")
-                  }
+                  btnGo.setOnClickListener { hideKeyboard(); loadUrlFromInput() }
+                  btnHome.setOnClickListener { hideKeyboard(); webView.loadUrl("https://www.google.com") }
                   btnBack.setOnClickListener {
                       hideKeyboard()
-                      if (customView != null) exitFullscreen()
+                      if (isInFullscreen()) exitSmartFullscreen()
                       else if (webView.canGoBack()) webView.goBack()
                   }
-                  btnMenu.setOnClickListener {
-                      hideKeyboard()
-                      showMainMenu()
-                  }
+                  btnMenu.setOnClickListener { hideKeyboard(); showMainMenu() }
 
                   urlInput.setOnEditorActionListener { _, actionId, event ->
                       if (actionId == EditorInfo.IME_ACTION_GO ||
@@ -676,73 +743,87 @@ jobs:
               }
 
               override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-                  if (event.action == KeyEvent.ACTION_DOWN &&
-                      (event.keyCode == KeyEvent.KEYCODE_DPAD_CENTER || event.keyCode == KeyEvent.KEYCODE_ENTER)
-                  ) {
-                      val now = SystemClock.uptimeMillis()
-                      val isDoubleClick = (now - lastCenterClickTime) <= doubleClickTimeoutMs
+                  if (event.action == KeyEvent.ACTION_DOWN) {
+                      val key = event.keyCode
 
-                      // Tam ekran modundayken çift tıklama -> Tam ekrandan çık
-                      if (customView != null) {
-                          if (isDoubleClick) {
-                              lastCenterClickTime = 0L
-                              exitFullscreen()
-                          } else {
-                              lastCenterClickTime = now
-                          }
-                          return true
+                      // Adres çubuğunda klavye açıkken tuşlara karışma
+                      if (urlInput.hasFocus()) {
+                          return super.dispatchKeyEvent(event)
                       }
 
-                      // Normal moddayken fare imleci ile video üzerinde çift tıklama -> Tam ekrana geç
-                      if (cursorModeEnabled && !urlInput.hasFocus()) {
-                          val urlRect = Rect()
-                          urlInput.getGlobalVisibleRect(urlRect)
-                          if (urlRect.contains(cursorX.toInt(), cursorY.toInt())) {
-                              lastCenterClickTime = 0L
-                              showKeyboardFor(urlInput)
+                      // ORTA TUŞ (OK): Çift tık = Tam ekran aç/kapat | Tek tık (tam ekranda) = Durdur/Devam et
+                      if (key == KeyEvent.KEYCODE_DPAD_CENTER || key == KeyEvent.KEYCODE_ENTER) {
+                          val now = SystemClock.uptimeMillis()
+                          val isDoubleClick = (now - lastCenterClickTime) <= doubleClickWindowMs
+
+                          if (isInFullscreen()) {
+                              if (isDoubleClick) {
+                                  pendingSingleClickRunnable?.let { clickHandler.removeCallbacks(it) }
+                                  pendingSingleClickRunnable = null
+                                  lastCenterClickTime = 0L
+                                  exitSmartFullscreen()
+                              } else {
+                                  lastCenterClickTime = now
+                                  val runnable = Runnable { toggleVideoPlayPause() }
+                                  pendingSingleClickRunnable = runnable
+                                  clickHandler.postDelayed(runnable, doubleClickWindowMs)
+                              }
                               return true
                           }
 
-                          if (isDoubleClick) {
-                              lastCenterClickTime = 0L
-                              requestVideoFullscreenAt(cursorX, cursorY)
-                              return true
-                          } else {
-                              lastCenterClickTime = now
-                              performCursorClick(cursorX, cursorY)
+                          if (cursorModeEnabled) {
+                              val urlRect = Rect()
+                              urlInput.getGlobalVisibleRect(urlRect)
+                              if (urlRect.contains(cursorX.toInt(), cursorY.toInt())) {
+                                  lastCenterClickTime = 0L
+                                  showKeyboardFor(urlInput)
+                                  return true
+                              }
+
+                              showCursorTemporarily()
+                              if (isDoubleClick) {
+                                  lastCenterClickTime = 0L
+                                  enterSmartFullscreen()
+                              } else {
+                                  lastCenterClickTime = now
+                                  performCursorClick(cursorX, cursorY)
+                              }
                               return true
                           }
                       }
-                  }
 
-                  if (cursorModeEnabled && customView == null && !urlInput.hasFocus()) {
-                      if (event.action == KeyEvent.ACTION_DOWN) {
-                          val maxW = (rootContainer.width - 24).coerceAtLeast(100).toFloat()
-                          val maxH = (rootContainer.height - 24).coerceAtLeast(100).toFloat()
-                          val step = if (event.repeatCount > 2) cursorStep * 1.6f else cursorStep
-                          when (event.keyCode) {
-                              KeyEvent.KEYCODE_DPAD_UP -> {
+                      // YÖN TUŞLARI: Yukarı/Aşağı her zaman imleci uyandırır ve 5 sn sonra gizler
+                      if (key == KeyEvent.KEYCODE_DPAD_UP || key == KeyEvent.KEYCODE_DPAD_DOWN) {
+                          if (cursorModeEnabled) {
+                              showCursorTemporarily()
+                              val maxH = (rootContainer.height - 24).coerceAtLeast(100).toFloat()
+                              val step = if (event.repeatCount > 2) cursorStep * 1.6f else cursorStep
+                              if (key == KeyEvent.KEYCODE_DPAD_UP) {
                                   cursorY = (cursorY - step).coerceAtLeast(0f)
-                                  if (cursorY <= 70f) webView.scrollBy(0, -90)
-                                  cursorView.invalidate()
-                                  return true
-                              }
-                              KeyEvent.KEYCODE_DPAD_DOWN -> {
+                                  if (!isInFullscreen() && cursorY <= 70f) webView.scrollBy(0, -90)
+                              } else {
                                   cursorY = (cursorY + step).coerceAtMost(maxH)
-                                  if (cursorY >= maxH - 60f) webView.scrollBy(0, 90)
-                                  cursorView.invalidate()
-                                  return true
+                                  if (!isInFullscreen() && cursorY >= maxH - 60f) webView.scrollBy(0, 90)
                               }
-                              KeyEvent.KEYCODE_DPAD_LEFT -> {
-                                  cursorX = (cursorX - step).coerceAtLeast(0f)
-                                  cursorView.invalidate()
-                                  return true
-                              }
-                              KeyEvent.KEYCODE_DPAD_RIGHT -> {
-                                  cursorX = (cursorX + step).coerceAtMost(maxW)
-                                  cursorView.invalidate()
-                                  return true
-                              }
+                              return true
+                          }
+                      }
+
+                      if (key == KeyEvent.KEYCODE_DPAD_LEFT || key == KeyEvent.KEYCODE_DPAD_RIGHT) {
+                          if (isInFullscreen()) {
+                              if (key == KeyEvent.KEYCODE_DPAD_LEFT) seekVideo(-10)
+                              else seekVideo(10)
+                              return true
+                          }
+                          if (cursorModeEnabled) {
+                              showCursorTemporarily()
+                              val maxW = (rootContainer.width - 24).coerceAtLeast(100).toFloat()
+                              val step = if (event.repeatCount > 2) cursorStep * 1.6f else cursorStep
+                              cursorX = if (key == KeyEvent.KEYCODE_DPAD_LEFT)
+                                  (cursorX - step).coerceAtLeast(0f)
+                              else
+                                  (cursorX + step).coerceAtMost(maxW)
+                              return true
                           }
                       }
                   }
@@ -762,70 +843,47 @@ jobs:
 
               private fun showMainMenu() {
                   val adStatus = if (adBlockEnabled) "AÇIK ($blockedAdsCount engellendi)" else "KAPALI"
-                  val cursorStatus = if (cursorModeEnabled) "AÇIK" else "KAPALI"
-                  val themeStatus = if (isDark) "Karanlık Tema" else "Aydınlık Tema"
+                  val cursorStatus = if (cursorModeEnabled) "AÇIK (5 sn oto-gizle)" else "KAPALI"
                   val items = arrayOf(
+                      "🎬 Aktif Videoyu Tam Ekran Yap",
                       "🖱️ TV Fare İmleci: $cursorStatus",
                       "⭐ Bu Sayfayı Yer İmlerine Ekle",
                       "🔖 Yer İmleri",
                       "🕒 Geçmiş",
                       "⬇️ İndirilenler",
                       "🛡️ Gelişmiş Reklam Engelleyici: $adStatus",
-                      "🎨 Tema Değiştir ($themeStatus)",
                       "🔄 Sayfayı Yenile"
                   )
                   AlertDialog.Builder(this)
-                      .setTitle("ProTV Tarayıcı Menü")
+                      .setTitle("ProTV Mi Stick Menü")
                       .setItems(items) { _, which ->
                           when (which) {
-                              0 -> {
+                              0 -> enterSmartFullscreen()
+                              1 -> {
                                   cursorModeEnabled = !cursorModeEnabled
                                   prefs.edit().putBoolean("cursor_mode", cursorModeEnabled).apply()
-                                  cursorView.visibility = if (cursorModeEnabled) View.VISIBLE else View.GONE
-                                  cursorView.invalidate()
+                                  if (cursorModeEnabled) showCursorTemporarily()
+                                  else { cursorVisible = false; cursorView.invalidate() }
+                              }
+                              2 -> addCurrentToBookmarks()
+                              3 -> showBookmarksDialog()
+                              4 -> showHistoryDialog()
+                              5 -> showDownloadsDialog()
+                              6 -> {
+                                  adBlockEnabled = !adBlockEnabled
+                                  prefs.edit().putBoolean("ad_block", adBlockEnabled).apply()
                                   Toast.makeText(
                                       this,
-                                      if (cursorModeEnabled) "Fare imleci AÇILDI" else "Fare imleci KAPATILDI",
+                                      if (adBlockEnabled) "Reklam engelleyici AÇILDI" else "Reklam engelleyici KAPATILDI",
                                       Toast.LENGTH_SHORT
                                   ).show()
-                              }
-                              1 -> addCurrentToBookmarks()
-                              2 -> showBookmarksDialog()
-                              3 -> showHistoryDialog()
-                              4 -> showDownloadsDialog()
-                              5 -> toggleAdBlock()
-                              6 -> {
-                                  isDark = !isDark
-                                  prefs.edit().putBoolean("is_dark", isDark).apply()
-                                  applyTheme()
+                                  webView.reload()
                               }
                               7 -> webView.reload()
                           }
                       }
                       .setNegativeButton("Kapat", null)
                       .show()
-              }
-
-              private fun toggleAdBlock() {
-                  adBlockEnabled = !adBlockEnabled
-                  prefs.edit().putBoolean("ad_block", adBlockEnabled).apply()
-                  val msg = if (adBlockEnabled) "Gelişmiş reklam engelleyici AÇILDI" else "Reklam engelleyici KAPATILDI"
-                  Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
-                  webView.reload()
-              }
-
-              private fun applyTheme() {
-                  if (isDark) {
-                      topBar.setBackgroundColor(Color.parseColor("#1C2541"))
-                      urlInput.setBackgroundColor(Color.parseColor("#0B132B"))
-                      urlInput.setTextColor(Color.WHITE)
-                      urlInput.setHintTextColor(Color.parseColor("#9EB3C2"))
-                  } else {
-                      topBar.setBackgroundColor(Color.parseColor("#F0F0F0"))
-                      urlInput.setBackgroundColor(Color.WHITE)
-                      urlInput.setTextColor(Color.BLACK)
-                      urlInput.setHintTextColor(Color.parseColor("#666666"))
-                  }
               }
 
               private fun getJsonArray(key: String): JSONArray {
@@ -838,23 +896,17 @@ jobs:
                   if (arr.length() > 0 && arr.getJSONObject(0).optString("url") == url) return
                   val time = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault()).format(Date())
                   val obj = JSONObject().apply {
-                      put("title", title)
-                      put("url", url)
-                      put("time", time)
+                      put("title", title); put("url", url); put("time", time)
                   }
                   val newArr = JSONArray()
                   newArr.put(obj)
-                  val limit = minOf(arr.length(), 99)
-                  for (i in 0 until limit) newArr.put(arr.getJSONObject(i))
+                  for (i in 0 until minOf(arr.length(), 99)) newArr.put(arr.getJSONObject(i))
                   prefs.edit().putString("history", newArr.toString()).apply()
               }
 
               private fun showHistoryDialog() {
                   val arr = getJsonArray("history")
-                  if (arr.length() == 0) {
-                      Toast.makeText(this, "Geçmiş boş.", Toast.LENGTH_SHORT).show()
-                      return
-                  }
+                  if (arr.length() == 0) { Toast.makeText(this, "Geçmiş boş.", Toast.LENGTH_SHORT).show(); return }
                   val labels = Array(arr.length()) { i ->
                       val o = arr.getJSONObject(i)
                       "${o.optString("title")}\n${o.optString("time")} • ${o.optString("url")}"
@@ -863,25 +915,19 @@ jobs:
                       .setTitle("Geçmiş (${arr.length()})")
                       .setItems(labels) { _, which ->
                           val o = arr.getJSONObject(which)
-                          val url = o.optString("url")
                           AlertDialog.Builder(this)
                               .setTitle(o.optString("title"))
                               .setItems(arrayOf("Sayfayı Aç", "Geçmişten Sil")) { _, act ->
-                                  if (act == 0) webView.loadUrl(url)
-                                  else {
-                                      removeJsonItem("history", which)
-                                      showHistoryDialog()
-                                  }
+                                  if (act == 0) webView.loadUrl(o.optString("url"))
+                                  else { removeJsonItem("history", which); showHistoryDialog() }
                               }
-                              .setNegativeButton("İptal", null)
-                              .show()
+                              .setNegativeButton("İptal", null).show()
                       }
                       .setNeutralButton("Tümünü Temizle") { _, _ ->
                           prefs.edit().putString("history", "[]").apply()
                           Toast.makeText(this, "Geçmiş temizlendi.", Toast.LENGTH_SHORT).show()
                       }
-                      .setNegativeButton("Kapat", null)
-                      .show()
+                      .setNegativeButton("Kapat", null).show()
               }
 
               private fun addCurrentToBookmarks() {
@@ -894,21 +940,14 @@ jobs:
                           return
                       }
                   }
-                  val obj = JSONObject().apply {
-                      put("title", title)
-                      put("url", url)
-                  }
-                  arr.put(obj)
+                  arr.put(JSONObject().apply { put("title", title); put("url", url) })
                   prefs.edit().putString("bookmarks", arr.toString()).apply()
                   Toast.makeText(this, "Yer imlerine eklendi.", Toast.LENGTH_SHORT).show()
               }
 
               private fun showBookmarksDialog() {
                   val arr = getJsonArray("bookmarks")
-                  if (arr.length() == 0) {
-                      Toast.makeText(this, "Henüz yer imi eklenmemiş.", Toast.LENGTH_SHORT).show()
-                      return
-                  }
+                  if (arr.length() == 0) { Toast.makeText(this, "Henüz yer imi eklenmemiş.", Toast.LENGTH_SHORT).show(); return }
                   val labels = Array(arr.length()) { i ->
                       val o = arr.getJSONObject(i)
                       "⭐ ${o.optString("title")}\n${o.optString("url")}"
@@ -917,46 +956,32 @@ jobs:
                       .setTitle("Yer İmleri (${arr.length()})")
                       .setItems(labels) { _, which ->
                           val o = arr.getJSONObject(which)
-                          val url = o.optString("url")
                           AlertDialog.Builder(this)
                               .setTitle(o.optString("title"))
                               .setItems(arrayOf("Aç", "Yer İminden Sil")) { _, act ->
-                                  if (act == 0) webView.loadUrl(url)
-                                  else {
-                                      removeJsonItem("bookmarks", which)
-                                      showBookmarksDialog()
-                                  }
+                                  if (act == 0) webView.loadUrl(o.optString("url"))
+                                  else { removeJsonItem("bookmarks", which); showBookmarksDialog() }
                               }
-                              .setNegativeButton("İptal", null)
-                              .show()
+                              .setNegativeButton("İptal", null).show()
                       }
-                      .setNegativeButton("Kapat", null)
-                      .show()
+                      .setNegativeButton("Kapat", null).show()
               }
 
               private fun saveDownloadItem(name: String, url: String) {
                   val arr = getJsonArray("downloads")
                   val time = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault()).format(Date())
-                  val obj = JSONObject().apply {
-                      put("name", name)
-                      put("url", url)
-                      put("time", time)
-                  }
                   val newArr = JSONArray()
-                  newArr.put(obj)
+                  newArr.put(JSONObject().apply { put("name", name); put("url", url); put("time", time) })
                   for (i in 0 until minOf(arr.length(), 49)) newArr.put(arr.getJSONObject(i))
                   prefs.edit().putString("downloads", newArr.toString()).apply()
               }
 
               private fun showDownloadsDialog() {
                   val arr = getJsonArray("downloads")
-                  val labels = if (arr.length() == 0) {
-                      arrayOf("Henüz indirilen dosya yok.")
-                  } else {
-                      Array(arr.length()) { i ->
-                          val o = arr.getJSONObject(i)
-                          "⬇️ ${o.optString("name")}\n${o.optString("time")}"
-                      }
+                  val labels = if (arr.length() == 0) arrayOf("Henüz indirilen dosya yok.")
+                  else Array(arr.length()) { i ->
+                      val o = arr.getJSONObject(i)
+                      "⬇️ ${o.optString("name")}\n${o.optString("time")}"
                   }
                   AlertDialog.Builder(this)
                       .setTitle("İndirilenler (${arr.length()})")
@@ -967,28 +992,21 @@ jobs:
                                   .setTitle(o.optString("name"))
                                   .setItems(arrayOf("Cihaz İndirilenler Klasörünü Aç", "Listeden Sil")) { _, act ->
                                       if (act == 0) startActivity(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS))
-                                      else {
-                                          removeJsonItem("downloads", which)
-                                          showDownloadsDialog()
-                                      }
+                                      else { removeJsonItem("downloads", which); showDownloadsDialog() }
                                   }
-                                  .setNegativeButton("İptal", null)
-                                  .show()
+                                  .setNegativeButton("İptal", null).show()
                           }
                       }
                       .setNeutralButton("Klasörü Aç") { _, _ ->
                           startActivity(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS))
                       }
-                      .setNegativeButton("Kapat", null)
-                      .show()
+                      .setNegativeButton("Kapat", null).show()
               }
 
               private fun removeJsonItem(key: String, index: Int) {
                   val arr = getJsonArray(key)
                   val newArr = JSONArray()
-                  for (i in 0 until arr.length()) {
-                      if (i != index) newArr.put(arr.getJSONObject(i))
-                  }
+                  for (i in 0 until arr.length()) { if (i != index) newArr.put(arr.getJSONObject(i)) }
                   prefs.edit().putString(key, newArr.toString()).apply()
               }
 
@@ -1011,16 +1029,14 @@ jobs:
                   window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_VISIBLE
               }
 
-              private fun exitFullscreen() {
+              private fun exitCustomViewFullscreen() {
                   if (customView == null) return
                   fullscreenContainer.removeView(customView)
                   fullscreenContainer.visibility = View.GONE
                   mainContent.visibility = View.VISIBLE
-                  if (cursorModeEnabled) cursorView.visibility = View.VISIBLE
                   customView = null
                   customViewCallback?.onCustomViewHidden()
                   customViewCallback = null
-                  requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
                   showSystemUI()
               }
 
@@ -1037,7 +1053,7 @@ jobs:
               @Deprecated("Deprecated in Java")
               override fun onBackPressed() {
                   when {
-                      customView != null -> exitFullscreen()
+                      isInFullscreen() -> exitSmartFullscreen()
                       urlInput.hasFocus() -> hideKeyboard()
                       webView.canGoBack() -> webView.goBack()
                       else -> super.onBackPressed()
